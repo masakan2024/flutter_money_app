@@ -1,6 +1,6 @@
 class Transaction {
   final String id; //識別ID
-  final int usrId; //ユーザーID
+  final int userId; //ユーザーID
   final double amount; //金額
   final String type; //収入か支出か
   final DateTime date; //記入日
