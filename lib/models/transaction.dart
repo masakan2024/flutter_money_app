@@ -14,5 +14,5 @@ class Transaction {
     required this.type,
     required this.date,
     this.memo,
-  })
+  });
 }
