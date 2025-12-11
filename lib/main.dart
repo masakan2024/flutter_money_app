@@ -1,98 +1,30 @@
 import 'package:flutter/material.dart';
-import 'screens/home_screen.dart';
+// プロジェクト名 'flutter_money' を使用して screens/home_screen.dart を正しくインポート
+import 'package:flutter_money/screens/home_screen.dart';
 
 void main() {
+  // Dartプログラムのエントリポイント
   runApp(const KakeiboApp());
 }
 
+// アプリのルートウィジェット（アプリの全体設定とテーマを定義）
 class KakeiboApp extends StatelessWidget {
   const KakeiboApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      // ユーザーに見えるアプリのタイトル
       title: 'シンプル家計簿',
+
+      // アプリ全体のデザインテーマ（色、フォントなど）
       theme: ThemeData(
-        primarySwatch: Colors.green, // アプリのメインカラー
+        // メインカラーを緑色に設定
+        primarySwatch: Colors.green,
       ),
-      home: const HomeScreen(), // ★★★ ここで作成した HomeScreen を使用 ★★★
-    );
-  }
-}
 
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
-
-  final String title;
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  void _incrementCounter() {
-    setState(() {
-      // This call to setState tells the Flutter framework that something has
-      // changed in this State, which causes it to rerun the build method below
-      // so that the display can reflect the updated values. If we changed
-      // _counter without calling setState(), then the build method would not be
-      // called again, and so nothing would appear to happen.
-      _counter++;
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'シンプル家計簿',
-      theme: ThemeData(primarySwatch: Colors.green),
-      // ★★★ 最初に表示する画面を指定 ★★★
+      // アプリ起動時に最初に表示する画面を指定
       home: const HomeScreen(),
-    );
-    return Scaffold(
-      appBar: AppBar(
-        // TRY THIS: Try changing the color here to a specific color (to
-        // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
-        // change color while the other colors stay the same.
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        // Here we take the value from the MyHomePage object that was created by
-        // the App.build method, and use it to set our appbar title.
-        title: Text(widget.title),
-      ),
-      body: Center(
-        // Center is a layout widget. It takes a single child and positions it
-        // in the middle of the parent.
-        child: Column(
-          // Column is also a layout widget. It takes a list of children and
-          // arranges them vertically. By default, it sizes itself to fit its
-          // children horizontally, and tries to be as tall as its parent.
-          //
-          // Column has various properties to control how it sizes itself and
-          // how it positions its children. Here we use mainAxisAlignment to
-          // center the children vertically; the main axis here is the vertical
-          // axis because Columns are vertical (the cross axis would be
-          // horizontal).
-          //
-          // TRY THIS: Invoke "debug painting" (choose the "Toggle Debug Paint"
-          // action in the IDE, or press "p" in the console), to see the
-          // wireframe for each widget.
-          mainAxisAlignment: .center,
-          children: [
-            const Text('You have pushed the button this many times:'),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-          ],
-        ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
-      ),
     );
   }
 }
