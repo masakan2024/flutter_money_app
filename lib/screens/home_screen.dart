@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+// ★★★ 修正: 正しいプロジェクト名で BalanceSection のみをインポート ★★★
 import 'package:flutter_money/widgets/balance_section.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -9,36 +10,40 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  // 現在どのタブが選択されているかを記憶する変数
   int _selectedIndex = 0;
-
-  // 画面下部のナビゲーションバーに表示される、実際の画面のリスト
-  static const List<Widget> _screens = <Widget>[
-    // 最初の画面（ホーム）
-    Center(child: Text('残高表示エリアをここに作成します')),
-    // 2番目の画面（履歴）
-    Center(child: Text('履歴カレンダー画面')),
-    // 3番目の画面（設定）
-    Center(child: Text('設定画面')),
-  ];
 
   // タブがタップされたときに呼ばれる関数
   void _onItemTapped(int index) {
     setState(() {
-      _selectedIndex = index; // 選択されたタブの番号を更新
+      _selectedIndex = index;
     });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('シンプル家計簿'),
-        elevation: 0, // AppBarの影を消す
-      ),
+      appBar: AppBar(title: const Text('シンプル家計簿'), elevation: 0),
 
-      // 画面の本体部分: _selectedIndex に応じて画面を切り替える
-      body: _screens.elementAt(_selectedIndex),
+      // ★★★ body の修正: BalanceSection のみを配置 ★★★
+      body: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: const [
+            // 1. 残高/予算エリア（一番重要な要素）
+            Padding(
+              padding: EdgeInsets.all(20.0),
+              child: BalanceSection(), // 作成済みのウィジェットを呼び出し
+            ),
+
+            // ★★★ SummarySectionとDividerは一旦削除またはコメントアウト ★★★
+            // Divider(),
+            // Padding(
+            //   padding: EdgeInsets.fromLTRB(20.0, 10.0, 20.0, 20.0),
+            //   child: Text('サマリーエリアは後で実装します'),
+            // ),
+          ],
+        ),
+      ),
 
       // 画面下部のナビゲーションバー
       bottomNavigationBar: BottomNavigationBar(
@@ -50,9 +55,9 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           BottomNavigationBarItem(icon: Icon(Icons.settings), label: '設定'),
         ],
-        currentIndex: _selectedIndex, // 現在選択中のタブ
+        currentIndex: _selectedIndex,
         selectedItemColor: Colors.green[800],
-        onTap: _onItemTapped, // タップされたときの処理
+        onTap: _onItemTapped,
       ),
 
       // 高速入力のためのボタン
@@ -63,7 +68,6 @@ class _HomeScreenState extends State<HomeScreen> {
         tooltip: '入力を記録',
         child: const Icon(Icons.add),
       ),
-      // FABをナビゲーションバーの上に表示するための配置指定
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
     );
   }
